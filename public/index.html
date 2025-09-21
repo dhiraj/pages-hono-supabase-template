@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pages + Hono + Supabase — Template</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 36px auto; padding: 0 16px; }
+    input { padding: 8px; margin-right: 8px; }
+    button { padding: 8px 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    pre { background: #f6f8fa; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Pages + Hono + Supabase — Minimal demo</h1>
+  <p>This tiny demo calls <code>/api/users</code> to list and create users.</p>
+
+  <button id="refresh">Refresh users</button>
+  <ul id="users">Loading…</ul>
+
+  <h3>Add user</h3>
+  <form id="add">
+    <input name="email" placeholder="Email" required />
+    <input name="name" placeholder="Name" />
+    <button type="submit">Add</button>
+  </form>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/users')
+      const data = await res.json()
+      const ul = document.getElementById('users')
+      ul.innerHTML = ''
+      if (Array.isArray(data)) {
+        data.forEach(u => {
+          const li = document.createElement('li')
+          li.textContent = (u.id ? u.id + ' — ' : '') + (u.email || '(no email)') + (u.name ? ' — ' + u.name : '')
+          ul.appendChild(li)
+        })
+      } else {
+        ul.textContent = JSON.stringify(data)
+      }
+    }
+
+    document.getElementById('refresh').addEventListener('click', load)
+
+    document.getElementById('add').addEventListener('submit', async (e) => {
+      e.preventDefault()
+      const form = e.target
+      const body = { email: form.email.value, name: form.name.value }
+      const res = await fetch('/api/users', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+      const data = await res.json()
+      console.log('create result', data)
+      form.reset()
+      load()
+    })
+
+    load()
+  </script>
+</body>
+</html>

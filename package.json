@@ -1,0 +1,16 @@
+{
+  "name": "pages-hono-supabase-template",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx wrangler pages dev .",
+    "start": "npx wrangler pages dev .",
+    "build": "echo 'No build step for this minimal template'"
+  },
+  "dependencies": {
+    "hono": "^3.2.7"
+  },
+  "devDependencies": {
+    "wrangler": "^3.10.0"
+  }
+}
